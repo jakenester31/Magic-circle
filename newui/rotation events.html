@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        html,body { height:100% }
+        /* body {
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            margin:0px;
+        } */
+        deg-slider {
+            /* display */
+            display:block;
+            position: relative;
+            flex-shrink: 0;
+            /* var */
+            --size:100px;
+            --handle_size:20px;
+            --angle: attr(deg type(<angle>), 0deg);
+            /* sizing */
+            width:var(--size);
+            height:var(--size);
+            border-radius: 50%;
+            border: solid black 1px;
+            box-sizing: border-box;
+
+            user-select: none;            
+        }
+
+        deg-handle {
+            width:var(--handle_size);
+            height:var(--handle_size);
+            background-color: black;
+            display:block;
+            position:absolute;
+            left:calc( (50% - var(--handle_size) / 2) * (1 + cos(-1 * var(--angle))) );
+            top:calc( (50% - var(--handle_size) / 2) * (1 + sin(-1 * var(--angle))) );
+            border-radius: 50%;
+            cursor:pointer;
+            user-select: none;
+        }
+
+        deg-line {
+            display:block;
+            position:absolute;
+            width:1px;
+            height:var(--size);
+            background: darkgrey;
+            top:0;
+            left:calc( (var(--size) ) / 2 );
+            user-select: none;
+            transform:rotate(calc(90deg - attr(deg type(<angle>), 0deg) ));
+        }
+    </style>
+
+    <script>
+        class degree_slider extends HTMLElement {
+            constructor() {
+                super();
+                this.ignore = 0;
+
+                this.addEventListener('mousedown', e => {
+                    if (this.ignore) { return }
+                    let rect = this.getBoundingClientRect();
+                    rect.cy = (rect.top + rect.bottom) / 2;
+                    if (e.clientY < rect.cy) {
+                        this.count += 2;
+                    }
+                    this.count--;
+                    if (this.count < 0) {
+                        this.count = 0;
+                        return;
+                    }
+                    if (this.count > 8) {
+                        this.count = 8;
+                        return;
+                    }
+                    let i = 0;
+                    this.div.childNodes.forEach(
+                        e => { e.setAttribute('deg', i * 180 / this.count + 'deg'); i++ }
+                    )
+                    if (this.div.childNodes.length < this.count)
+                        this.div.appendChild( this.line.cloneNode(true) ).setAttribute('deg',i * 180 / this.count +'deg')
+                    else
+                        this.div.lastChild.remove();
+                })
+            }
+
+            connectedCallback() {
+                // vars
+                this.div = document.createElement('div');
+                this.line = document.createElement('deg-line');
+                this.handle = document.createElement('deg-handle');
+                this.count = 2;
+                // elements
+                this.appendChild(this.div)
+                for (var i = 0; i < this.count; i++) {
+                    this.div.appendChild( this.line.cloneNode(true) ).setAttribute('deg',i * 180 / this.count +'deg')
+                }
+                this.lines = this.div.childNodes
+                this.appendChild(this.handle)
+            }
+        }
+
+        class degree_handle extends HTMLElement {
+            constructor() {
+                super();
+                this.addEventListener('mousedown', e => {
+                    function move(e) {
+                        // var
+                        let rect = target.getBoundingClientRect();
+                        rect.cx = (rect.left + rect.right) / 2;
+                        rect.cy = (rect.top + rect.bottom) / 2;
+                        // deg
+                        let deg = Math.atan2( rect.cx - e.clientX, rect.cy - e.clientY) * 180 / Math.PI + 90;
+                        deg < 0 && (deg += 360);
+                        // set
+                        let inc = 180 / target.count,
+                        quad = ( Math.ceil( (deg + inc / 2) / inc ) % (target.count * 2 + 1) ) - 1;
+                        quad == -1 && (quad = target.count * 2);
+                        if ( range2(inc * quad, 5, deg) )
+                            deg = inc * quad
+                        let string = String(deg).slice(0,(String(deg).indexOf('.') + 1 || 10) + 2);
+                        target.setAttribute('deg',string + 'deg')
+                    }
+                    function stop() {
+                        target.ignore = 0;
+                        removeEventListener('mousemove',move);
+                        removeEventListener('mouseup',stop)
+                    }
+                    let target = e.target.parentNode;
+                    target.ignore = 1;
+                    addEventListener('mousemove',move);
+                    addEventListener('mouseup',stop)
+                })
+            }
+        }
+
+        class degree_line extends HTMLElement {
+            constructor() {
+                super();
+            }
+        }
+
+        customElements.define('deg-line',degree_line);
+        customElements.define('deg-slider',degree_slider);
+        customElements.define('deg-handle',degree_handle);
+
+        function range(min,val,max,mode = 'on') {
+            if (mode == 'on')
+                return val >= min && val <= max
+            if (mode == 'within')
+                return val > min && val < max
+        }
+
+        function range2(close,range,val) {
+            return val >= close - range && val <= close + range
+        }
+
+    </script>
+
+    <!-- HTML -->
+    
+    <deg-slider></deg-slider>
+    
+</body>
+
+</html>

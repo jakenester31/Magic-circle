@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>new ui</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <nav id="header">
+        <a onClick="location.reload()">Magic Circle</a>
+
+        <div id="menu">
+            <a href="animation.html">Saves</a>
+            <a>Settings</a>
+            <a>Another one</a>
+        </div>
+        <div id="ham_wrap">
+            <div id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="sidebar">
+        <div id="selected_item" class="magic">
+            <!-- title block (0) -->
+            <div class="title">
+                <input type="text" maxlength="15" placeholder="No name" class="pad right"></input>
+                <pair>
+                    <span>Class:</span>
+                    <select name="class">
+                        <option>Magic Circle</option>
+                        <option>Shape</option>
+                        <option>Arc</option>
+                        <option>Offset</option>
+                        <option>Group</option>
+                    </select>
+                </pair>
+            </div>
+
+            <!-- magic circle -->
+            <div class="block _magic">
+                <pair class="pad">
+                    <span>X:</span>
+                    <input name="x" type="number" placeholder="0"></input>
+                </pair>
+
+                <pair class="pad">
+                    <span>Y:</span>
+                    <input name="y" type="number" placeholder="0"></input>
+                </pair>
+
+                <pair class="pad">
+                    <span>Scale:</span>
+                    <input name="scale" type="number" placeholder="1"></input>
+                </pair>
+
+                <pair class="pad">
+                    <span>Inheritance:</span>
+                    <select name="inheritance">
+                        <option>Inherit</option>
+                        <option>Inherited</option>
+                    </select>
+                </pair>
+
+                
+                <!-- color -->
+                <pair class="pad">
+                    <span>Line Width:</span>
+                    <input name="line_width" type="number" placeholder="1"></input>
+                </pair>
+
+                <pair class="pad">
+                    <span>Line Join:</span>
+                    <select name="line_join">
+                        <option>Miter</option>
+                        <option>Bevel</option>
+                        <option>Round</option>
+                    </select>
+                </pair>
+
+                <pair class="pad">
+                    <span>Visible:</span>
+                    <select name='visible'>
+                        <option>True</option>
+                        <option>False</option>
+                    </select>
+                </pair>
+            </div>
+
+            <!-- shape -->
+            <div class="block _shape">
+                angle
+                radius
+                sides
+                <pair>
+                    <span>Fill Style:</span>
+                    <select value="Line">
+                        <option>Clear</option>
+                        <option selected>Line</option>
+                        <option>Fill</option>
+                    </select>
+                </pair>
+
+            </div>
+
+            <!-- arc -->
+            <div class="block _arc">
+                angle 1
+                angle 2
+                rotation
+                radius
+
+                <pair>
+                    <span>Fill Style:</span>
+                    <select value="Line">
+                        <option>Clear Center</option>
+                        <option>Clear</option>
+                        <option selected>Line</option>
+                        <option>Fill</option>
+                        <option>Fill Center</option>
+                    </select>
+                </pair>
+            </div>
+
+            <div class="block _offset">
+                type
+                a
+                b 
+                rotation
+                orbit 
+            </div>
+
+<!--
+    Draw settings from g (general), r (render & general), m (module), or d (directly inside):
+    x r line width     >> ['inherit'], type numb
+    x r line join      >> ['inherit'],'miter', 'bevel', 'round'
+    x r color          >> ['inherit'], type any
+    - g inc angle      >> [0], type numb
+    - m fill style     >> 'clear', ['line'], 'fill' and 'clearCenter', 'fillCenter' for arcs
+    x g scale          >> type numb
+    x g scale style    >> ['inherit'], 'overRide'
+    x g visibility     >> type boolean
+-->
+
+            <!-- render -->
+            <div class="block _shape _arc">
+
+                <pair class="pad">
+                    <span>Inc Angle:</span>
+                    <input name="inc_angle" type="number" placeholder="1"></input>
+                </pair>
+
+                <div parent_name="color">
+                    <pair class="pad">
+                        <span>Color:</span>
+                        <select parent="color">
+                            <option>Inherit</option>
+                            <option show>RGB</option>
+                        </select>
+                    </pair>
+
+                    <pair class="_show" shown="a">
+                        <span>R:</span>
+                        <input type="range"></input>
+                    </pair>
+                    <pair class="_show" shown="a">
+                        <span>G:</span>
+                        <input type="range"></input>
+                    </pair>
+                    <pair class="_show" shown="a">
+                        <span>B:</span>
+                        <input type="range"></input>
+                    </pair>
+
+                    <pair class="_show" shown="a">
+                        <span>A:</span>
+                        <input type="range" value="100"></input>
+                    </pair>
+                </div>
+
+                <pair class="pad">
+                    <span>Line Join:</span>
+                    <select name="line_join">
+                        <option>Inherit</option>
+                        <option>Miter</option>
+                        <option>Bevel</option>
+                        <option>Round</option>
+                    </select>
+                </pair>
+
+                <div parent_name="line_width">
+                    <pair class="pad">
+                        <span>Line Width:</span>
+                        <select parent="line_width">
+                            <option>Inherit</option>
+                            <option show>Number</option>
+                        </select>
+                    </pair>
+
+                    <pair class="_show" shown="a">
+                        <span>Value:</span>
+                        <input type="number" placeholder="0"></input>
+                    </pair>
+                </div>
+
+
+                <pair class="pad">
+                    <span>Scale:</span>
+                    <input name="scale" type="number" placeholder="1"></input>
+                </pair>
+
+                <pair class="pad">
+                    <span>Scale Style:</span>
+                    <select name="scale_style">
+                        <option>Inherit</option>
+                        <option>OverRide</option>
+                    </select>
+
+                </pair>
+
+                <pair class="pad">
+                    <span>Visible:</span>
+                    <select name="visible">
+                        <option>True</option>
+                        <option>False</option>
+                    </select>
+                </pair>
+
+                <div parent_name="test">
+                    <pair class="pad">
+                        <span>Test:</span>
+                        <select parent="test">
+                            <option>Inherit</option>
+                            <option show>Number</option>
+                        </select>
+                    </pair>
+
+                    <pair class="_show" shown="a">
+                        <span>Value:</span>
+                        <input type="number" placeholder="0"></input>
+                    </pair>
+                </div>
+
+            </div> <!-- End render-->
+
+        </div> <!-- End selected-->
+            <deg-slider></deg-slider>
+
+    </div>
+    <div id="drag"></div>
+    <div id="wrapper">
+        <canvas id="workspace"></canvas>
+    </div>
+    <!-- script -->
+     <script src="script.js"></script>
+</body>
+</html>
