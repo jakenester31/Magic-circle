@@ -442,88 +442,49 @@ function pathFinder(iterable,func,smartScan) {
 }
 
 
-// ara = [
-//     'Nest0',['Nest1',['Nest2']]
-// ]
 
-// pathFinder(ara, ({iterable,i}) => {
-//     console.log(`A-${i}:`,iterable[i]);
+ara = {
+    a: [
+        Number,Array,Object,Boolean
+    ]
+}
 
-//     if (Array.isArray(iterable[i]))
-//         iterable.splice(i,0,'#Array')
-// })
+check(true,ara.a);
 
-// ara2 = [0,1,'r2',3,['r4',5],'r6',7,8,9]
-
-
-// pathFinder(ara2, ({iterable,i}) => {
-//     if (iterable[i][0] == 'r') {
-//         const save = iterable[i].slice(1)
-//         console.log(iterable[i].slice(1));
-//         iterable.splice(i,1,save)
-//     }
-// })
-
-// console.log(ara2);
-
-
-ara = [0,1,'r2',3,4,5,6,'r7',8,9]
-
-let x,i, keys = Object.keys(ara);
-
-
-Object.defineProperties(ara, {
-    _splice_: {
-        value:ara.splice,
-        enumerable:false,
-        configurable:true
-    },
-
-    splice: {
-        value: function splice(a,b,...c) {
-            if (b > 0) {
-                for (let i = 0; i < b; i++)
-                    keys.pop();
-            }
-
-            if (c.length > 0) {
-                let i = 0;
-                keys.push(Array.fillMap(c.length, () => Number(keys.at(-1)) + 1 ))
-                console.log('keys',keys,keys.length);
-                keys.splice(a,c.length)
-
-            }
-
-
-            ara._splice_(a,b,...c);
-        },
-        enumerable:false,
-        configurable:true
-    }
-})
-
-ara = new Proxy(ara,{
-    get: function(obj,prop) {
-        if (prop == '_target_')
-            return obj
-        return Reflect.get(obj,prop);
-    },
-
-    deleteProperty: function(obj,prop) {
-        console.log('cut?');
-        delete keys[prop];
-        return Reflect.deleteProperty(obj,prop);
-    }
-})
-
-
-for (x = 0, i = keys[x]; x < keys.length; x++, i = keys[x]) {
-    console.log(ara[i]);
-    if (ara[i] && ara[i][0] == 'r') {
-        const save = ara[i].slice(1)
-        ara.splice(Number(i),0,save)
-        // delete ara[i]
+function check(checking,rules) {
+    for (i of rules) {
+        console.log(checking,i,extendsClass(checking,i));
     }
 }
 
-console.log(ara._target_.clearHoles());
+function extendsClass(checking,check) {
+    return Object(checking) instanceof check;
+}
+
+test = new extendsClass(1,Number)
+console.log(test);
+
+function isClass(checking) {
+    if (typeof checking != 'function') return false;
+    const proto = Object.getOwnPropertyDescriptor(checking,'prototype');
+    const con = Object.getOwnPropertyDescriptor(checking.prototype,'constructor');
+    console.log(checking,con);
+    return proto && !proto.writable
+}
+
+Object.defineProperty(isClass,'prototype',{
+    writable:false
+})
+
+Object.defineProperty(isClass.prototype,'constructor',{
+    writable:false
+})
+
+console.log(
+    isClass(Number),
+    isClass(isClass)
+);
+
+class test2 {}
+
+console.log(test2());
