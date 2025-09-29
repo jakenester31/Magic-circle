@@ -1,0 +1,82 @@
+#header {
+    --tab_width: 200px;
+    --tab_x_width: 15px;
+    --tab_x_offset: 0px;
+}
+
+tab- {
+    width:var(--tab_width);
+    height:100%;
+    background-color: lightsalmon;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+    flex-basis: auto;
+    flex-shrink: 1;
+    white-space: nowrap;
+    overflow-x:auto;
+
+    display:grid;
+    grid-template-columns: 1fr 30px;
+    grid-template-rows: 1fr;
+    grid-template-areas: "_ cover";
+
+    /* align-self:center; */
+    /* vertical-align:middle; */
+    align-items: center;
+
+    padding-left:4px;
+}
+
+
+tab-::-webkit-scrollbar {
+    display: none;
+}
+
+tab- ~ tab- {
+    margin-left:-2px;
+}
+
+tab- .cover {
+    width:100%;
+    height:100%;
+
+    grid-area:cover;
+    position:sticky;
+    top: 0px;
+    right:0px;
+    background-color: inherit;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+tab- .xButton {
+    width: var(--tab_x_width);
+    height: var(--tab_x_width);
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+tab-:hover .xButton * {
+    position: absolute;
+    width: calc(100% - 4px);
+    height: 2px;
+    background-color: black;
+    transform-origin: center center;
+    transform: rotate(45deg);
+
+}
+
+tab-:hover .xButton :first-child {
+    transform: rotate(-45deg);
+}
+
+tab-:hover .xButton:hover {
+    background-color: color-mix(in hsl, white 20%, lightsalmon );
+}

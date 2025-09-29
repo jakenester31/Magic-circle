@@ -4,11 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Magic Circle</title>
-    <link href="style.css" rel="stylesheet">
-    <script src="classes.js"></script>
+    <!-- style -->
+    <link href="style.css" rel='stylesheet'>
+    <link href="customHTML/style.css" rel="stylesheet">
+    <!-- scripts -->
+    <script src="typeEnforcer.js"></script>
+    <script defer src="global.js"></script>
+    <script defer src="classes.js"></script>
+    <script defer src="workspace.js" type="module"></script>
+    <script src="customHTML/script.js"></script>
 </head>
 <body>
-    <canvas id="workspace"></canvas>
-    <script src="script.js"></script>
+    <div id="header">
+        <div class='top'></div>
+        <div class="left">
+            <tab->Lorem ipsum dolor sit, amet consectetur adipisicing elit. Fugiat sint odio officia nostrum tenetur illum aspernatur nobis autem voluptates, voluptatem dignissimos tempore. Tempora obcaecati voluptatum temporibus, ducimus quo iste ad?</tab->
+            <tab->Tab2</tab->
+        </div>
+        <div class="right">
+            <button></button>
+            <button></button>
+            <button></button>
+            <button></button>
+            <button></button>
+        </div>
+    </div>
+
+    <div id="sidebar_wrapper">
+        <div id="sidebar">
+            <div class="entry">
+                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Commodi nam ipsa eveniet voluptatibus repellat eum porro, facere veniam doloribus harum mollitia, a, maiores nemo iure recusandae explicabo quos quo optio!
+            </div>
+            <div class="entry"> 
+                test
+            </div>
+        </div>
+        <div id="sidebar_drag"></div>
+    </div>
+
+    <div id="workspace_wrapper">
+        <canvas id="workspace_canvas"></canvas>
+    </div>
 </body>
 </html>

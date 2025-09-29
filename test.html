@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A very, very long title so that I can see how text wrap works in titles</title>
+</head>
+<body>
+    <style>
+        #parent {
+            display: grid;
+            grid-template-columns: 1fr 30px;
+            grid-template-rows: 1fr;
+            grid-template-areas: "text cover";
+            width:200px;
+            height:100px;
+            overflow: auto;
+            overflow:none;
+            white-space: nowrap;
+            background-color: pink;
+
+        }
+
+        #parent::-webkit-scrollbar {
+            display: none;
+        }
+
+        #cover {
+            grid-area: cover;
+            background-color: red;
+
+            position: sticky;
+            right:0px;
+        }
+
+        #parent :not(#cover) {
+            grid-area: text;
+        }
+    </style>
+
+    <div id="parent">
+        <h1>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam in aperiam et, enim porro animi qui dolorem, odio voluptatem vel nemo eveniet, hic consequuntur praesentium veniam illum officia saepe quaerat!</h1>
+        <div id="cover"></div>
+    </div>
+
+
+</body>
+</html>

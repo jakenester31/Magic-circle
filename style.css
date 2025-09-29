@@ -1,15 +1,142 @@
-html, body {
+body, html, #root {
     width:100%;
     height:100%;
 }
 
 body {
     margin:0px;
+    /* grid */
+    display:grid;
+    grid-template-columns: var(--sidebar_width) calc( 100% - var(--sidebar_width));
+    grid-template-rows: clamp(0px,var(--header_height),100%) calc( 100% - clamp(0px,var(--header_height),100%));
+    grid-template-areas:
+    "header header"
+    "sidebar workspace";
+    /* variables */
+    --header_height: 70px;
+    --set_sidebar_width: 200px;
+    --sidebar_drag_width: 5px;
+    --sidebar_width: clamp(var(--sidebar_drag_width),var(--set_sidebar_width),100%);
 }
 
-#workspace {
-    background: pink;
+body:has(#sidebar_wrapper[state=false]) {
+    grid-template-columns: 0px 100%;
+}
+
+/*#b header */
+#header {
+    grid-area: header;
+    background-color: lightgreen;
+    display: grid;
+    grid-template-rows: 50% 50%;
+    grid-template-columns: 1fr minmax(0px,max-content);
+    grid-template-areas: 
+    "top top"
+    "left right";
+    /*#r TEMP DELETE THIS  */
+    user-select: none;
+} 
+
+#header .top {
+    grid-area: top;
+    background-color: lightseagreen;
+}
+
+#header .left {
+    display:flex;
+    grid-area:left;
+    background-color: lightcoral;
+    overflow-x: auto;
+}
+
+#header .left::-webkit-scrollbar {
+    display: none;
+}
+
+#header .left > * {
+    min-width: 70px;
+}
+
+#header .right {
+    grid-area:right;
+    background-color:lightgoldenrodyellow;
+    overflow:hidden;
+    white-space: nowrap;
+
+    display:flex;
+}
+
+#header .right > * {
+    height:100%;
+    aspect-ratio: 1 / 1;
+    border:unset;
+    padding:0px;
+    border: solid black 1px;
+}
+
+/*#b sidebar */
+#sidebar_wrapper {
+    grid-area: sidebar;
+    display:grid;
+    grid-template-columns: calc(100% - var(--sidebar_drag_width)) var(--sidebar_drag_width);
+}
+
+#sidebar {
+    grid-area: 1 / 1 / 1 / 3 ;
+    overflow: auto;
+    white-space: nowrap;
+    background-color: skyblue;
+
+    display:grid;
+    grid-auto-rows:min-content;
+}
+
+#sidebar * {
+    background-color: red;
+    padding-right: 50px;
+    min-width: 100%;
+    width:max-content;
+}
+
+#sidebar_wrapper[state=false] #sidebar {
+    display:none;
+}
+
+/*#b drag */
+#sidebar_drag {
+    grid-area: 1 / 2 / 1 / 2;
+    z-index: 1;
+}
+
+body:has(#sidebar_drag:hover,#sidebar_drag:active) {
+    cursor:e-resize;
+    user-select: none;
+}
+
+/*#b sidebar's scrollbar */
+#sidebar::-webkit-scrollbar {
+    width:var(--sidebar_drag_width);
+    height: var(--sidebar_drag_width); /* for x-scroll */
+    background-color: white;
+}
+
+#sidebar::-webkit-scrollbar-thumb {
+    background-color: darkgrey;
+}
+
+#sidebar::-webkit-scrollbar-thumb:hover {
+    background-color: grey;
+}
+
+/*#b workspace */
+#workspace_wrapper {
+    grid-area: workspace;
+    background-color: red;
+}
+
+#workspace_canvas {
     width:100%;
     height:100%;
+    background-color: pink;
     display:block;
 }
